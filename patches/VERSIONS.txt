@@ -1,0 +1,31 @@
+# Third-party repository & submodule pins (2026-12-13)
+
+[c3dgs]
+url = https://github.com/KeKsBoTer/c3dgs.git
+commit = 2a234af55fbe8b90c8829c1436ce80088c4b622b
+submodules =
+  673a963a0f1eb82f5fcef00b7b873371555e5814 submodules/diff-gaussian-rasterization/third_party/glm (0.9.5.3-2833-g673a963a)
+
+[gaussian-splatting]
+url = https://github.com/graphdeco-inria/gaussian-splatting.git
+commit = 472689c0dc70417448fb451bf529ae532d32c095
+submodules =
+  d8856f60c5384cc1975439193bb627d77d917d77 SIBR_viewers (0.9.6-153-gd8856f6)
+  9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0 submodules/diff-gaussian-rasterization (remotes/origin/dr_aa)
+  5c46b9c07008ae65cb81ab79cd677ecc1934b903 submodules/diff-gaussian-rasterization/third_party/glm (0.9.5.3-2728-g5c46b9c0)
+  86710c2d4b46680c02301765dd79e465819c8f19 submodules/simple-knn (heads/main)
+
+[mpeg-pcc-dmetric]
+url = https://github.com/MPEGGroup/mpeg-pcc-dmetric.git
+commit = bd6df59f7a6e1176706a88b3531c9be7f5db086f
+
+[mpeg-pcc-tmc13]
+url = https://github.com/MPEGGroup/mpeg-pcc-tmc13.git
+commit = a3d15c5e73bae20fbe2ec79be60994038a66dc8d
+
+[mpeg-pcc-tmc2]
+url = https://github.com/MPEGGroup/mpeg-pcc-tmc2.git
+commit = f891c019fea86e46bed367532248eb25e2c49503
+submodules =
+  6339542ed15c619d6628dc4817bfb719417996cd v3c-cpp-coder (v2.0)
+

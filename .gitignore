@@ -1,0 +1,24 @@
+﻿# Python & Conda
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Large datasets, intermediate renders, and backup artifacts
+data/pristine/
+data/canonical_frames/
+data/canonical_normals/
+data/gt_views/
+data/degraded/
+_baseline_backup/
+results/.mpeg_rows_tmp/
+
+# Third-party clones and compiled binaries (rebuilt via scripts/setup_third_party.py)
+third_party/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

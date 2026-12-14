@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Macro-averaged rate--distortion and latency performance across 5 canonical volumetric scenes ($800\times800$, 20 held-out orbital test views).}
+\label{tab:macro_benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Codec & Tier & Bitrate (bpp) & Size (KB) & Enc (s) & Dec/Render (s) & D1 PSNR (dB) & Y-PSNR (dB) & 2D RGB PSNR (dB) & 2D SSIM & 2D LPIPS $\downarrow$ \\
+\midrule
+V-PCC (tmc2 v28) & T1 & 1.074 & 112.9 & 28.41 & 152.71 & 71.27 & 40.44 & 40.25 & 0.9907 & 0.0138 \\
+V-PCC (tmc2 v28) & T2 & 0.351 & 36.8 & 23.67 & 154.37 & 69.29 & 35.71 & 37.19 & 0.9821 & 0.0299 \\
+V-PCC (tmc2 v28) & T3 & 0.141 & 14.6 & 23.91 & 144.15 & 66.16 & 31.06 & 34.18 & 0.9649 & 0.0547 \\
+\midrule
+G-PCC (tmc3) & T1 & 9.920 & 1029.6 & 2.13 & 0.77 & 69.70 & 42.35 & 41.27 & 0.9934 & 0.0089 \\
+G-PCC (tmc3) & T2 & 3.766 & 391.1 & 1.15 & 0.28 & 63.20 & 36.16 & 36.64 & 0.9838 & 0.0194 \\
+G-PCC (tmc3) & T3 & 1.062 & 110.4 & 0.74 & 0.10 & 58.44 & 32.11 & 27.18 & 0.9120 & 0.0962 \\
+\midrule
+3DGS (c3dgs) & T1 & 68.387 & 7066.1 & 81.01 & 0.05 & -- & -- & 44.74 & 0.9958 & 0.0069 \\
+3DGS (c3dgs) & T2 & 22.313 & 2277.6 & 47.40 & 0.05 & -- & -- & 44.23 & 0.9952 & 0.0079 \\
+3DGS (c3dgs) & T3 & 9.357 & 954.2 & 38.47 & 0.05 & -- & -- & 41.12 & 0.9888 & 0.0163 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

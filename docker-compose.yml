@@ -1,0 +1,18 @@
+services:
+  benchmark:
+    build: .
+    image: 3d-codec-benchmark:v1.0.0
+    shm_size: "8gb"
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
+    volumes:
+      - ./data:/workspace/data
+      - ./results:/workspace/results
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

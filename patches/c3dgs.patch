@@ -1,0 +1,20 @@
+diff --git a/scene/dataset_readers.py b/scene/dataset_readers.py
+index 8d4019b..1280eb0 100644
+--- a/scene/dataset_readers.py
++++ b/scene/dataset_readers.py
+@@ -207,7 +207,7 @@ def readCamerasFromTransforms(path, transformsfile, white_background, extension=
+ 
+             norm_data = im_data / 255.0
+             arr = norm_data[:,:,:3] * norm_data[:, :, 3:4] + bg * (1 - norm_data[:, :, 3:4])
+-            image = Image.fromarray(np.array(arr*255.0, dtype=np.byte), "RGB")
++            image = Image.fromarray(np.array(arr*255.0, dtype=np.uint8), "RGB")
+ 
+             fovy = focal2fov(fov2focal(fovx, image.size[0]), image.size[1])
+             FovY = fovy 
+@@ -257,4 +257,4 @@ def readNerfSyntheticInfo(path, white_background, eval, extension=".png"):
+ sceneLoadTypeCallbacks = {
+     "Colmap": readColmapSceneInfo,
+     "Blender" : readNerfSyntheticInfo
+-}
+\ No newline at end of file
++}

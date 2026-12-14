@@ -1,0 +1,49 @@
+diff --git a/gaussian_renderer/__init__.py b/gaussian_renderer/__init__.py
+index f74e336..163089b 100644
+--- a/gaussian_renderer/__init__.py
++++ b/gaussian_renderer/__init__.py
+@@ -1,4 +1,4 @@
+-#
++﻿#
+ # Copyright (C) 2023, Inria
+ # GRAPHDECO research group, https://team.inria.fr/graphdeco
+ # All rights reserved.
+@@ -45,7 +45,8 @@ def render(viewpoint_camera, pc : GaussianModel, pipe, bg_color : torch.Tensor,
+         sh_degree=pc.active_sh_degree,
+         campos=viewpoint_camera.camera_center,
+         prefiltered=False,
+-        debug=pipe.debug
++        debug=pipe.debug,
++        clamp_color=True
+     )
+ 
+     rasterizer = GaussianRasterizer(raster_settings=raster_settings)
+diff --git a/scene/dataset_readers.py b/scene/dataset_readers.py
+index 2a6f904..1280eb0 100644
+--- a/scene/dataset_readers.py
++++ b/scene/dataset_readers.py
+@@ -21,7 +21,7 @@ import json
+ from pathlib import Path
+ from plyfile import PlyData, PlyElement
+ from utils.sh_utils import SH2RGB
+-from scene.gaussian_model import BasicPointCloud
++from utils.graphics_utils import BasicPointCloud
+ 
+ class CameraInfo(NamedTuple):
+     uid: int
+@@ -207,7 +207,7 @@ def readCamerasFromTransforms(path, transformsfile, white_background, extension=
+ 
+             norm_data = im_data / 255.0
+             arr = norm_data[:,:,:3] * norm_data[:, :, 3:4] + bg * (1 - norm_data[:, :, 3:4])
+-            image = Image.fromarray(np.array(arr*255.0, dtype=np.byte), "RGB")
++            image = Image.fromarray(np.array(arr*255.0, dtype=np.uint8), "RGB")
+ 
+             fovy = focal2fov(fov2focal(fovx, image.size[0]), image.size[1])
+             FovY = fovy 
+@@ -257,4 +257,4 @@ def readNerfSyntheticInfo(path, white_background, eval, extension=".png"):
+ sceneLoadTypeCallbacks = {
+     "Colmap": readColmapSceneInfo,
+     "Blender" : readNerfSyntheticInfo
+-}
+\ No newline at end of file
++}
